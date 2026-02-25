@@ -5,7 +5,7 @@ Pages. During the build, other assets are brought in from external
 repositories:
 
 - The latest version of the [Topiary Book][book]
-- The latest version of the [Topiary playground][playground]
+- The latest release of the [Topiary playground][playground]
 
 The build-and-deploy can be triggered by updates to these assets, as
 well as updates to the assets in this repository.
