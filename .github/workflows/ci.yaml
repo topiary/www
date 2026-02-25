@@ -4,7 +4,10 @@ on:
   push:
     branches: trunk
 
-  # TODO Build on remote trigger
+  # Allow remote dispatch from other repositories, using the
+  # `dependency-update` event type
+  repository_dispatch:
+    types: [dependency-update]
 
 jobs:
   build-website:
