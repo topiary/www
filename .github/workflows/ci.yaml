@@ -1,0 +1,71 @@
+name: Build and deploy website
+
+on:
+  push:
+    branches: trunk
+
+  # Allow remote dispatch from other repositories, using the
+  # `dependency-update` event type
+  repository_dispatch:
+    types: [dependency-update]
+
+jobs:
+  build-website:
+    name: Build website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixpkgs-unstable
+
+      - name: Set up Nix cache
+        uses: cachix/cachix-action@v16
+        with:
+          name: tweag-topiary
+          authToken: "${{ secrets.CACHIX_TWEAG_TOPIARY_AUTH_TOKEN }}"
+
+      - name: Build and install the latest version of the Topiary Book
+        run: |
+          mkdir --parents htdocs/book
+          cp --recursive \
+            $(nix build "github:topiary/topiary#topiary-book" --no-link --print-out-paths)/. \
+            htdocs/book
+
+      - name: Download and install the latest version of the Topiary Playground
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Everything in the release tarball is under htdocs/playground
+          gh release download \
+            --repo topiary/playground \
+            --pattern "playground-htdocs.tar.gz" \
+            --output - \
+          | tar xzv
+
+      - name: Upload GitHub Pages artefact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./htdocs
+
+  deploy-website:
+    name: Deploy website
+    runs-on: ubuntu-latest
+    needs: build-website
+
+    permissions:
+      pages: write     # to deploy to Pages
+      id-token: write  # to verify the deployment originates from an appropriate source
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
