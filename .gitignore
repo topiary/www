@@ -1,3 +1,6 @@
 # These parts of the website are built externally
 book
 playground
+/htdocs/favicon.ico
+/htdocs/favicon.svg
+/htdocs/apple-touch-icon.png

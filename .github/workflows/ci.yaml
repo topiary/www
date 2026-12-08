@@ -29,6 +29,12 @@ jobs:
           name: tweag-topiary
           authToken: "${{ secrets.CACHIX_TWEAG_TOPIARY_AUTH_TOKEN }}"
 
+      - name: Build and install the Topiary logo and icons
+        run: |
+          scripts/install-logo.sh \
+            "$(nix build "github:topiary/logo" --no-link --print-out-paths)" \
+            htdocs
+
       - name: Build and install the latest version of the Topiary Book
         run: |
           mkdir --parents htdocs/book
