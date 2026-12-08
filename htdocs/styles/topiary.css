@@ -1,50 +1,229 @@
-.bi {
-    vertical-align: -0.125em;
-    fill: currentColor;
+:root {
+  --bg: #ffffff;
+  --surface: #f3f6ef;
+  --text: #1b2a12;
+  --muted: #52604a;
+  --border: #dce4d3;
+  --hedge: #36631a;
+  --hedge-strong: #2c5214;
+  --on-hedge: #ffffff;
+  --blossom: #c2416c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
-.no-underline {
-    text-decoration: none;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1409;
+    --surface: #151f10;
+    --text: #e5ecde;
+    --muted: #a2b097;
+    --border: #2a3822;
+    --hedge: #77b443;
+    --hedge-strong: #8ec659;
+    --on-hedge: #0d1409;
+    --blossom: #ee86a8;
+  }
 }
 
-.logo {
-  height: 1.5em;
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* GitHub Corner (https://github.com/tholman/github-corners) */
-#github-corner {
-  fill: #fff;
-  color: #151513;
+a { color: var(--hedge); text-underline-offset: 0.2em; }
+a:hover { color: var(--blossom); }
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h2 {
+  font: 600 1.75rem/1.2 var(--serif);
+  margin: 0 0 1rem;
+}
+
+section { padding: 4rem 0; }
+section + section { border-top: 1px solid var(--border); }
+
+/* Hero: the logo is the page's h1 */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 0 4rem;
+}
+
+.hero h1 { margin: 0; width: 100%; }
+
+.hero h1 svg {
+  display: block;
+  width: 100%;
+  max-width: 64rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.tagline {
+  font: italic 400 clamp(1.5rem, 4vw, 2.5rem)/1.2 var(--serif);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.subline { color: var(--muted); margin: 0 0 2rem; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--hedge);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.button.primary { background: var(--hedge); color: var(--on-hedge); }
+.button.primary:hover { background: var(--hedge-strong); border-color: var(--hedge-strong); color: var(--on-hedge); }
+.button.secondary { color: var(--hedge); }
+.button.secondary:hover { background: var(--surface); color: var(--hedge); }
+
+/* Overgrown and clipped */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Without min-width, a long line of code widens its grid column, and the
+   page, instead of scrolling within its pre */
+figure { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+
+figcaption {
+  font: 600 0.8rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+pre {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font: 0.9rem/1.55 var(--mono);
+  flex: 1;
+}
+
+.clipped pre { border-color: var(--hedge); }
+
+.note { color: var(--muted); font-size: 0.9rem; margin: 1rem 0 0; }
+
+/* Audiences */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.columns h2 { font-size: 1.5rem; }
+.columns p { margin: 0 0 1rem; }
+
+/* Languages */
+.languages h3 {
+  font: 600 0.8rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0 3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p { margin: 0; }
+
+footer ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+footer a { color: var(--muted); }
+footer a:hover { color: var(--hedge); }
+
+.visually-hidden {
   position: absolute;
-  top: 0;
-  border: 0;
-  right: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.github-corner:hover .octo-arm {
-  animation: octocat-wave 560ms ease-in-out
-}
-
-@keyframes octocat-wave {
-  0%, 100% {
-    transform: rotate(0)
-  }
-
-  20%, 60% {
-    transform: rotate(-25deg)
-  }
-
-  40%, 80% {
-    transform: rotate(10deg)
-  }
-}
-
-@media (max-width:500px) {
-  .github-corner:hover .octo-arm {
-    animation:none
-  }
-
-  .github-corner .octo-arm {
-    animation: octocat-wave 560ms ease-in-out
-  }
+@media (max-width: 44rem) {
+  section { padding: 3rem 0; }
+  .compare, .columns { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero { min-height: auto; padding-top: 4rem; }
 }
